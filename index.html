@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonlit Night - 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 头部/个人信息部分 */
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .header .description {
+            font-size: 1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 内容卡片 */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        /* 课程列表 */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .course-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .course-item:hover {
+            transform: scale(1.05);
+        }
+
+        .course-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* 爱好部分 */
+        .hobbies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .hobby-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .hobby-card:hover {
+            transform: scale(1.05);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hobby-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 学生信息 */
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item .label {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item .value {
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hobbies {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <ul>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#courses">主修课程</a></li>
+            <li><a href="#hobbies">我的爱好</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部信息 -->
+        <div class="header" id="about">
+            <div class="profile-img">🌙</div>
+            <h1>Moonlit Night</h1>
+            <p class="subtitle">计算机科学与技术专业</p>
+            <p class="description">大二在读学生 | 热爱编程和运动 | 志在成为一名优秀的软件工程师</p>
+        </div>
+
+        <!-- 个人信息卡片 -->
+        <div class="card">
+            <h2>📚 基本信息</h2>
+            <div class="student-info">
+                <div class="info-item">
+                    <div class="label">姓名</div>
+                    <div class="value">Moonlit Night</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">专业</div>
+                    <div class="value">计算机科学与技术</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">学年</div>
+                    <div class="value">大二</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">学位</div>
+                    <div class="value">本科在读</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主修课程卡片 -->
+        <div class="card" id="courses">
+            <h2>🎓 主修课程</h2>
+            <p>作为计算机科学与技术专业的学生，我正在学习以下核心课程：</p>
+            <div class="courses-grid">
+                <div class="course-item">
+                    <h3>数据结构</h3>
+                    <p>掌握数据结构原理与实现</p>
+                </div>
+                <div class="course-item">
+                    <h3>算法设计</h3>
+                    <p>学习经典算法和设计模式</p>
+                </div>
+                <div class="course-item">
+                    <h3>数据库原理</h3>
+                    <p>关系型和非关系型数据库</p>
+                </div>
+                <div class="course-item">
+                    <h3>计算机网络</h3>
+                    <p>网络协议和通信原理</p>
+                </div>
+                <div class="course-item">
+                    <h3>操作系统</h3>
+                    <p>系统管理与资源分配</p>
+                </div>
+                <div class="course-item">
+                    <h3>Web开发</h3>
+                    <p>前端与后端技术栈</p>
+                </div>
+                <div class="course-item">
+                    <h3>软件工程</h3>
+                    <p>项目管理和开发流程</p>
+                </div>
+                <div class="course-item">
+                    <h3>人工智能基础</h3>
+                    <p>机器学习和神经网络</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 爱好卡片 -->
+        <div class="card" id="hobbies">
+            <h2>❤️ 我的爱好</h2>
+            <p>除了编程和学习之外，我还热爱：</p>
+            <div class="hobbies">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🏃</div>
+                    <h3>爱跑步</h3>
+                    <p>每周坚持跑步，享受运动的快乐，保持健康的体魄和充沛的精力</p>
+                </div>
+                <div class="hobby-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="hobby-icon">⚽</div>
+                    <h3>爱踢球</h3>
+                    <p>热爱足球运动，在球场上挥洒青春，与朋友们享受团队合作的乐趣</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 联系方式卡片 -->
+        <div class="card" id="contact">
+            <h2>📞 联系方式</h2>
+            <div class="student-info">
+                <div class="info-item">
+                    <div class="label">GitHub</div>
+                    <div class="value">
+                        <a href="https://github.com/moonlit-nighte" style="color: #667eea; text-decoration: none;">
+                            github.com/moonlit-nighte
+                        </a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="label">邮箱</div>
+                    <div class="value">联系信息待更新</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">位置</div>
+                    <div class="value">中国</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 Moonlit Night. 保留所有权利。</p>
+        <p>🌙 在代码的世界中寻找光芒 🌙</p>
+    </footer>
+</body>
+</html>
